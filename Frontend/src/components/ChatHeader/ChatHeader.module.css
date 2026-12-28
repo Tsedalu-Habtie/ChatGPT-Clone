@@ -32,3 +32,13 @@
   font-size: 10px;
   font-weight: 600;
 }
+.start { display: flex; align-items: center; gap: 4px; }
+.menuBtn {
+  display: none; width: 40px; height: 40px;
+  align-items: center; justify-content: center;
+  background: none; border: none; color: inherit; cursor: pointer;
+}
+@media (max-width: 768px) {
+  .header { padding: 8px 12px; }
+  .menuBtn { display: flex; }
+}

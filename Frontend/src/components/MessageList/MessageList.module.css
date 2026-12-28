@@ -75,3 +75,8 @@
         opacity: 1;
     }
 }
+@media (max-width: 600px) {
+  .messages { padding: 16px 0; gap: 18px; }
+  .empty { padding: 0 16px; text-align: center; font-size: 20px; }
+  .loadingContainer { padding: 0 12px; gap: 10px; }
+}

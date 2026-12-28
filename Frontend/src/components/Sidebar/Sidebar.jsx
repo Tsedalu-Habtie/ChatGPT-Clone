@@ -1,52 +1,64 @@
+import { useEffect } from "react";
 import style from "./Sidebar.module.css";
-import {MessageSquare, Search, Image as ImageIcon, LayoutGrid, Microscope, Code2, FolderKanban, PanelLeftClose} from 'lucide-react'
+import {
+  MessageSquare,
+  Search,
+  Image as ImageIcon,
+  LayoutGrid,
+  Microscope,
+  Code2,
+  FolderKanban,
+  PanelLeftClose,
+} from "lucide-react";
 
+const links = [
+  [MessageSquare, "New Chat"],
+  [Search, "Search Chat"],
+  [ImageIcon, "Images"],
+  [LayoutGrid, "Apps"],
+  [Microscope, "Deep research"],
+  [Code2, "Codex"],
+  [FolderKanban, "Projects"],
+];
 
-const Sidebar = () => {
+const Sidebar = ({ isOpen, onClose }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const closeOnEscape = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isOpen, onClose]);
+
   return (
-    <aside className={style.sidebar}>
+    <>
+      {isOpen && <div className={style.backdrop} onClick={onClose} />}
+      <aside className={`${style.sidebar} ${isOpen ? style.open : ""}`}>
         <div className={style.header}>
-            <div className={style.logo}>
-                <div className={style.iconBtn}>
-                    <PanelLeftClose size={20}/>
-                </div>
-            </div>
-            <button className={style.iconBtn}>
-                <MessageSquare size={20} />
+          <div className={style.logo}>
+            <button
+              type="button"
+              className={style.iconBtn}
+              onClick={onClose}
+              aria-label="Close sidebar"
+            >
+              <PanelLeftClose size={20} />
             </button>
+          </div>
+          <button className={style.iconBtn}>
+            <MessageSquare size={20} />
+          </button>
         </div>
 
-        <nav className={style.nav}>
-            <a href="#" className={style.item}>
-                <MessageSquare size={18}/>
-                <span>New Chat</span>
+        <nav className={style.nav} onClick={onClose}>
+          {links.map(([Icon, label]) => (
+            <a href="#" className={style.item} key={label}>
+              <Icon size={18} />
+              <span>{label}</span>
             </a>
-            <a href="#" className={style.item}>
-                <Search size={18}/>
-                <span>Search Chat</span>
-            </a>
-            <a href="#" className={style.item}>
-                <ImageIcon size={18}/>
-                <span>Images</span>
-            </a>
-            <a href="#" className={style.item}>
-                <LayoutGrid size={18}/>
-                <span>Apps</span>
-            </a>
-            <a href="#" className={style.item}>
-                <Microscope size={18}/>
-                <span>Deep research</span>
-            </a>
-            <a href="#" className={style.item}>
-                <Code2 size={18}/>
-                <span>Codex</span>
-            </a>
-            <a href="#" className={style.item}>
-                <FolderKanban size={18}/>
-                <span>Projects</span>
-            </a>
+          ))}
         </nav>
-    </aside>
+      </aside>
+    </>
   );
 };
 

@@ -1,6 +1,6 @@
-import { Bot } from 'lucide-react';
-import ChatMessage from '../ChatMessage/ChatMessage'
-import style from './MessageList.module.css'
+import { Bot } from "lucide-react";
+import ChatMessage from "../ChatMessage/ChatMessage";
+import style from "./MessageList.module.css";
 
 const MessageList = ({ lastMessageRef, isLoading, conversations = [] }) => {
   // console.log(conversations);
@@ -9,7 +9,7 @@ const MessageList = ({ lastMessageRef, isLoading, conversations = [] }) => {
       {conversations.length === 0 ? (
         <div className={style.empty}> What are you working</div>
       ) : (
-        conversations.map((msg) => (
+        conversations.map((msg, index) => (
           // <h1 key={msg.id || index} > {msg.role}</h1>
           <ChatMessage
             key={msg.id || index}
@@ -38,4 +38,4 @@ const MessageList = ({ lastMessageRef, isLoading, conversations = [] }) => {
   // 330
 };
 
-export default MessageList
+export default MessageList;

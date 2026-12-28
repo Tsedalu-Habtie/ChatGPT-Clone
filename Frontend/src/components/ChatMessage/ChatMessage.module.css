@@ -154,3 +154,15 @@
     background-color: transparent;
     border: 0;
 }
+.content { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .message { padding: 0 12px; gap: 10px; }
+  .content { max-width: 85%; }
+  .message.assistant .content { flex: 1; }
+  .avatar { width: 26px; height: 26px; }
+  .markdownBody h1 { font-size: 1.5em; }
+  .markdownBody h2 { font-size: 1.3em; }
+  .markdownBody h3 { font-size: 1.15em; }
+  .markdownBody ul, .markdownBody ol { padding-left: 1.4em; }
+  .markdownBody pre { padding: 12px; }
+}

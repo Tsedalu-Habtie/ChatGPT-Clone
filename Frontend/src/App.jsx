@@ -14,6 +14,7 @@ const API_BASE_URL =
 function App() {
   const [conversations, setConversations] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const lastMessageRef = useRef(null);
 
   async function fetchConversations() {
@@ -69,10 +70,10 @@ function App() {
   return (
     <div className="app">
       {/* Sidebardebar */}
-      <Sidebar />
+          <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
       <main className="chat">
         {/* chatHeader */}
-        <ChatHeader />
+        <ChatHeader onMenuClick={() => setIsSidebarOpen(true)} />
         {/* messageList */}
         <MessageList
           lastMessageRef={lastMessageRef}
